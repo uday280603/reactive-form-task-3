@@ -1,0 +1,240 @@
+<div class="card">
+  <div class="card-body">
+    <p class="alert alert-info text-center">ADDRESS BOOK WITH TYPE TOGGLE</p>
+    <form [formGroup]="shippingForm" (ngSubmit)="onAddAddressform()">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <p class="alert alert-info text-center">Shipping Address*</p>
+              <div formGroupName="shipping">
+                <div class="form-group">
+                  <label for="line1">Line 1*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="line1"
+                    placeholder="Enter Line 1 (required)"
+                  />
+                  <strong
+                    *ngIf="
+                      c['shipping'].get('line1')?.touched &&
+                      c['shipping'].get('line1')?.hasError('required')
+                    "
+                    class="text-danger"
+                    >Line-1 is required field..!</strong
+                  >
+                  <strong
+                    *ngIf="
+                      c['shipping'].get('line1')?.dirty &&
+                      c['shipping'].get('line1')?.hasError('minlength')
+                    "
+                    class="text-danger"
+                    >Minimum lenght of line 1 is
+                    {{
+                      c["shipping"].get("line1")?.errors?.["minlength"]
+                        .requiredLength
+                    }}
+                    and actual length is
+                    {{
+                      c["shipping"].get("line1")?.errors?.["minlength"]
+                        .actualLength
+                    }}.
+                  </strong>
+                </div>
+                <div class="form-group">
+                  <label for="line2">Line 2*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="line2"
+                    placeholder="Enter Line 2 (optional)"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="state">State*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="state"
+                    placeholder="Enter your state"
+                  />
+                  <strong
+                    *ngIf="
+                      c['shipping'].get('state')?.touched &&
+                      c['shipping'].get('state')?.hasError('required')
+                    "
+                    class="text-danger"
+                  >
+                    State name is required field...!
+                  </strong>
+                </div>
+                <div class="form-group">
+                  <label for="pincode">Pincode*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="pincode"
+                    placeholder="Enter your pincode"
+                  />
+                  <strong
+                    *ngIf="
+                      c['shipping'].get('pincode')?.touched &&
+                      c['shipping'].get('pincode')?.hasError('required')
+                    "
+                    class="text-danger"
+                  >
+                    Pincode is required field...!
+                  </strong>
+                   <strong
+                    *ngIf="
+                      c['shipping'].get('pincode')?.dirty &&
+                      c['shipping'].get('pincode')?.hasError('pattern')
+                    "
+                    class="text-danger"
+                  >
+                    Enter valid pincode, don't use characters and special symbol.
+                  </strong>
+                </div>
+                <div class="form-group">
+                  <label for="country">Country*</label>
+                  <select
+                    type="text"
+                    class="form-control"
+                    formControlName="country"
+                  >
+                    <option [value]="c" *ngFor="let c of countryArr">
+                      {{ c }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <p class="alert alert-dark text-dark text-center">
+                Billing Address*
+              </p>
+              <div formGroupName="billing">
+                <div class="form-group">
+                  <label for="line1">Line 1*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="line1"
+                    placeholder="Enter Line 1 (required)"
+                  />
+                  <strong
+                    *ngIf="
+                      c['billing'].get('line1')?.touched &&
+                      c['billing'].get('line1')?.hasError('required')
+                    "
+                    class="text-danger"
+                    >Line-1 is required field..!</strong
+                  >
+                  <strong
+                    *ngIf="
+                      c['billing'].get('line1')?.dirty &&
+                      c['billing'].get('line1')?.hasError('minlength')
+                    "
+                    class="text-danger"
+                    >Minimum lenght of line 1 is
+                    {{
+                      c["billing"].get("line1")?.errors?.["minlength"]
+                        .requiredLength
+                    }}
+                    and actual length is
+                    {{
+                      c["billing"].get("line1")?.errors?.["minlength"]
+                        .actualLength
+                    }}.
+                  </strong>
+                </div>
+                <div class="form-group">
+                  <label for="line2">Line 2*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="line2"
+                    placeholder="Enter Line 2 (optional)"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="state">State*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="state"
+                    placeholder="Enter your state"
+                  />
+                  <strong
+                    *ngIf="
+                      c['billing'].get('state')?.touched &&
+                      c['billing'].get('state')?.hasError('required')
+                    "
+                    class="text-danger"
+                  >
+                    State name is required field...!
+                  </strong>
+                </div>
+                <div class="form-group">
+                  <label for="pincode">Pincode*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="pincode"
+                    placeholder="Enter your pincode"
+                  />
+                  <strong
+                    *ngIf="
+                      c['billing'].get('pincode')?.touched &&
+                      c['billing'].get('pincode')?.hasError('required')
+                    "
+                    class="text-danger"
+                  >
+                    Pincode is required field...!
+                  </strong>
+                   <strong
+                    *ngIf="
+                      c['billing'].get('pincode')?.dirty &&
+                      c['billing'].get('pincode')?.hasError('pattern')
+                    "
+                    class="text-danger"
+                  >
+                    Enter valid pincode, don't use characters and special symbol.
+                  </strong>
+                </div>
+                <div class="form-group">
+                  <label for="country">Country*</label>
+                  <select
+                    type="text"
+                    class="form-control"
+                    formControlName="country"
+                  >
+                    <option [value]="c" *ngFor="let c of countryArr">
+                      {{ c }}
+                    </option>
+                  </select>
+                  <strong 
+                  *ngIf="c['billing'].get('country')?.touched && c['billing'].get('country')?.hasError('required')"
+                  class="text-danger">select your country..!</strong>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group mt-2">
+        <input type="checkbox" formControlName="sameAsBilling" />
+        <label for="sameAsBilling">Same As Billing Address</label>
+      </div>
+      <button mat-raised-button color="primary" class="w-100" type="submit">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
